@@ -1,0 +1,35 @@
+{% extends 'base.html' %} {% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/style.css') }}"
+/>
+<title>Page</title>
+{% endblock %} {% block body %}
+
+<section class="hero has-background-grey-dark is-small mb-2">
+  <div class="hero-body">
+    <h1 class="title has-text-danger">{{ data.original_title }}</h1>
+  </div>
+</section>
+<div class="columns m-6">
+  <div class="column">
+    <img
+      class="image is-2by3 content"
+      src="https://image.tmdb.org/t/p/w500/{{ data.poster_path }}"
+    />
+  </div>
+  <div class="column has-background-danger m-2 box">
+    <div class="m-6">
+      <p class="">
+        <strong>Overview</strong> <br />
+        {{ data.overview }}
+      </p>
+      <p>
+        Release Date: {{ data.release_date }} <br />
+        Run Time: {{ data.runtime }} <br />
+        Revenue: {{ data.revenue }}
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

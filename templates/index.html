@@ -1,0 +1,37 @@
+{% extends 'base.html' %} {% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/style.css') }}"
+/>
+<title>Page</title>
+{% endblock %} {% block body %}
+
+<section class="hero has-background-grey-dark is-small mb-2">
+  <div class="hero-body">
+    <h1 class="title has-text-danger">Popular Films Today</h1>
+  </div>
+</section>
+
+<div class="fixed-grid has-5-cols">
+  <div class="grid">
+    {% for movie in data %}
+    <div class="card cell has-background-danger">
+      <div class="card-image">
+        <a href="/movie/{{movie.id}}">
+          <img
+            class="image is-2by3 content"
+            src="https://image.tmdb.org/t/p/w500/{{ movie.poster_path }}"
+          />
+        </a>
+      </div>
+      <div class="card-content cell">
+        <p class="content has-text-weight-bold">{{ movie.original_title }}</p>
+      </div>
+      <div class="overlay-text">
+        <p class="">{{ movie.overview }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

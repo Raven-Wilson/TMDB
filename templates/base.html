@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+    {% block head %} {% endblock %}
+  </head>
+  <body class="has-background-dark">
+    <header>
+      <nav
+        class="navbar is-danger"
+        role="navigation"
+        aria-label="main navigation"
+      >
+        <div class="navbar-brand">
+          <a href="/" class="navbar-item">
+            <img />
+          </a>
+          <a
+            role="button"
+            class="navbar-burger"
+            aria-label="menu"
+            aria-expanded="false"
+            data-target="navbarBasicExample"
+          >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </a>
+        </div>
+        <div id="navbarBasicExample" class="navbar-menu">
+          <div class="navbar-end">
+            <a class="navbar-item" href="/"> Home </a>
+            <a class="navbar-item" href="/genres"> Genres </a>
+            <a class="navbar-item" href=""> Sample </a>
+            <a class="navbar-item" href=""> Sample </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    {% block body %}{% endblock %}
+    <footer class="footer has-background-danger">
+      <div class="content has-text-centered">
+        <p class="has-text-weight-bold">
+          Thank you to The Movie Database for making this website possible.<br />
+          <a href="https://www.themoviedb.org/"
+            >If you would like to make your own website using TMDB click here to
+            sign up.</a
+          >
+        </p>
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/style.css') }}"
+/>
+<title>Genres</title>
+{% endblock %} {% block body %}
+<div class="fixed-grid has-7-cols m-4">
+  {% for genre in genreData %}
+  <h2 class="title has-text-danger">{{genre.name}}</h2>
+  <div class="grid">
+    {% for movie in discoveryData %} {% if genre.id in movie.genre_ids %}
+    <div class="card cell">
+      <div class="card-image">
+        <a href="/movie/{{movie.id}}">
+          <img
+            class="image is-2by3 content"
+            src="https://image.tmdb.org/t/p/w500/{{ movie.poster_path }}"
+          />
+        </a>
+      </div>
+      <div class="card-content cell">
+        <p class="content has-text-weight-bold">{{ movie.original_title }}</p>
+      </div>
+    </div>
+    {% endif %} {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
